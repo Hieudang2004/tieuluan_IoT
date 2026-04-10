@@ -1,0 +1,451 @@
+[
+    {
+        "id": "d05b77ae82ed297e",
+        "type": "tab",
+        "label": "Flow IoT"
+    },
+    {
+        "id": "33a9d54bdad0f332",
+        "type": "mqtt in",
+        "z": "d05b77ae82ed297e",
+        "name": "Nhận dữ liệu từ dht22",
+        "topic": "iot/data",
+        "qos": "0",
+        "datatype": "auto",
+        "broker": "mqtt_broker",
+        "nl": false,
+        "rap": false,
+        "inputs": 0,
+        "x": 140,
+        "y": 280,
+        "wires": [
+            [
+                "9fd3677ad61b73ec"
+            ]
+        ]
+    },
+    {
+        "id": "9fd3677ad61b73ec",
+        "type": "function",
+        "z": "d05b77ae82ed297e",
+        "name": "tách nhiệt độ và độ ẩm",
+        "func": "let d = JSON.parse(msg.payload);\nreturn [\n    {payload: d.temp},\n    {payload: d.humi}\n];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 280,
+        "wires": [
+            [
+                "1dfce34b6e947446",
+                "5a48c4557ba81449",
+                "99ca085fd1b2c24f"
+            ],
+            [
+                "4817988903fbf787",
+                "dd152b0c158e26ba",
+                "ab6b63b327f8acf4"
+            ]
+        ]
+    },
+    {
+        "id": "1dfce34b6e947446",
+        "type": "ui_gauge",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "group": "805d2825b4815fc7",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Nhiệt độ",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 660,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "5a48c4557ba81449",
+        "type": "ui_chart",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "group": "805d2825b4815fc7",
+        "order": 2,
+        "width": 6,
+        "height": 4,
+        "label": "Biểu đồ nhiệt độ",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "50",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "outputs": 1,
+        "x": 680,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "99ca085fd1b2c24f",
+        "type": "function",
+        "z": "d05b77ae82ed297e",
+        "name": "thông báo nhiệt độ",
+        "func": "let t = msg.payload;\nif(t < 20) msg.payload = \"❄️ NHIỆT ĐỘ THẤP\";\nelse if(t > 35) msg.payload = \"🔥 NHIỆT ĐỘ CAO\";\nelse msg.payload = \"✅ NHIỆT ĐỘ BÌNH THƯỜNG\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 360,
+        "wires": [
+            [
+                "d017733415b0c8b4"
+            ]
+        ]
+    },
+    {
+        "id": "d017733415b0c8b4",
+        "type": "ui_text",
+        "z": "d05b77ae82ed297e",
+        "group": "805d2825b4815fc7",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 880,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "4817988903fbf787",
+        "type": "ui_gauge",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "group": "6c4c16840acf528a",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Độ ẩm",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 650,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "dd152b0c158e26ba",
+        "type": "ui_chart",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "group": "6c4c16840acf528a",
+        "order": 2,
+        "width": 6,
+        "height": 4,
+        "label": "Biểu đồ độ ẩm",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": "",
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 680,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ab6b63b327f8acf4",
+        "type": "function",
+        "z": "d05b77ae82ed297e",
+        "name": "thông báo độ ẩm ",
+        "func": "let h = msg.payload;\nif(h < 50) msg.payload = \"⚠️ ĐỘ ẨM THẤP\";\nelse if(h > 80) msg.payload = \"💧 ĐỘ ẨM CAO\";\nelse msg.payload = \"✅ ĐỘ ẨM BÌNH THƯỜNG\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 500,
+        "wires": [
+            [
+                "f6a1248758c2e8f1"
+            ]
+        ]
+    },
+    {
+        "id": "f6a1248758c2e8f1",
+        "type": "ui_text",
+        "z": "d05b77ae82ed297e",
+        "group": "6c4c16840acf528a",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "",
+        "label": "Trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 880,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "af036e6128312aeb",
+        "type": "ui_button",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "group": "a46e80967fab3e61",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "TẮT",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 230,
+        "y": 160,
+        "wires": [
+            [
+                "ba761a4693df7a05"
+            ]
+        ]
+    },
+    {
+        "id": "0d689b5b31878c52",
+        "type": "mqtt out",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "topic": "iot/led",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "mqtt_broker",
+        "x": 670,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "bcd3228d3ca6d34f",
+        "type": "ui_button",
+        "z": "d05b77ae82ed297e",
+        "name": "",
+        "group": "a46e80967fab3e61",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "BẬT",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "",
+        "topicType": "str",
+        "x": 230,
+        "y": 120,
+        "wires": [
+            [
+                "ba761a4693df7a05"
+            ]
+        ]
+    },
+    {
+        "id": "ba761a4693df7a05",
+        "type": "function",
+        "z": "d05b77ae82ed297e",
+        "name": "kiểm tra đèn đag bật hay tắt",
+        "func": "if (msg.payload === \"ON\") {\n    return [\n        { payload: \"ON\" },\n        { payload: \"Đèn đang BẬT\" }\n    ];\n} else {\n    return [\n        { payload: \"OFF\" },\n        { payload: \"Đèn đang TẮT\" }\n    ];\n}",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 140,
+        "wires": [
+            [
+                "0d689b5b31878c52"
+            ],
+            [
+                "e4624dfb8ef11f95"
+            ]
+        ]
+    },
+    {
+        "id": "e4624dfb8ef11f95",
+        "type": "ui_text",
+        "z": "d05b77ae82ed297e",
+        "group": "a46e80967fab3e61",
+        "order": 2,
+        "width": "6",
+        "height": "1",
+        "name": "",
+        "label": "trạng thái",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 680,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "mqtt_broker",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "*****.s1.eu.hivemq.cloud",
+        "port": "8883",
+        "tls": "",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": true,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "805d2825b4815fc7",
+        "type": "ui_group",
+        "name": "Nhiệt độ",
+        "tab": "826432b4a82b6b56",
+        "order": 2,
+        "width": 6
+    },
+    {
+        "id": "6c4c16840acf528a",
+        "type": "ui_group",
+        "name": "Độ ẩm",
+        "tab": "826432b4a82b6b56",
+        "order": 3,
+        "width": 6
+    },
+    {
+        "id": "a46e80967fab3e61",
+        "type": "ui_group",
+        "name": "đèn",
+        "tab": "826432b4a82b6b56",
+        "order": 4,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "826432b4a82b6b56",
+        "type": "ui_tab",
+        "name": "Dashboard",
+        "icon": "dashboard"
+    },
+    {
+        "id": "7b0029d442dbbe10",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
