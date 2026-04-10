@@ -10,11 +10,11 @@ const char *ssid = "Wokwi-GUEST";
 const char *password = "";
 
 // ===== MQTT =====
-const char *mqtt_server = "e1f32af1b94a4fa585dbd0f8b68d61dc.s1.eu.hivemq.cloud";
+const char *mqtt_server = "****.s1.eu.hivemq.cloud";
 const int mqtt_port = 8883;
 
-const char *mqtt_username = "hiucoe";
-const char *mqtt_password = "@Hieu131204";
+const char *mqtt_username = "****";
+const char *mqtt_password = "****";
 
 WiFiClientSecure espClient;
 PubSubClient client(espClient);
